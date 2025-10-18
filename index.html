@@ -1,0 +1,1157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WAR CITY - متجر المدينة الحصري</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-color: #ff3366;
+            --secondary-color: #8b5cf6;
+            --accent-color: #06b6d4;
+            --dark-bg: #0a0a0f;
+            --card-bg: rgba(255, 255, 255, 0.03);
+            --text-light: #e2e8f0;
+            --text-dim: #94a3b8;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Background Animation */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(139, 92, 246, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 51, 102, 0.15) 0%, transparent 50%),
+                radial-gradient(circle at 40% 90%, rgba(6, 182, 212, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: bgShift 20s ease infinite;
+        }
+
+        @keyframes bgShift {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 2rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-menu a {
+            color: var(--text-light);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .nav-menu a::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color));
+            transform: translateX(-50%);
+            transition: width 0.3s ease;
+        }
+
+        .nav-menu a:hover::before {
+            width: 80%;
+        }
+
+        .nav-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 6rem 2rem 3rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, rgba(139, 92, 246, 0.2) 0%, transparent 70%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.5; }
+            50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.3; }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero-title {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color), var(--accent-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            line-height: 1.2;
+            text-shadow: 0 0 80px rgba(139, 92, 246, 0.5);
+        }
+
+        .hero-description {
+            font-size: 1.3rem;
+            color: var(--text-dim);
+            margin-bottom: 2.5rem;
+            line-height: 1.8;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: translate(-50%, -50%);
+            transition: width 0.6s, height 0.6s;
+        }
+
+        .btn:hover::before {
+            width: 300px;
+            height: 300px;
+        }
+
+        .btn span {
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(139, 92, 246, 0.6);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.05);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+        }
+
+        /* Server Stats */
+        .stats-bar {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 3rem auto 0;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--primary-color);
+            box-shadow: 0 10px 40px rgba(255, 51, 102, 0.3);
+        }
+
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 900;
+            color: var(--text-light);
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-label {
+            color: var(--text-dim);
+            font-size: 0.9rem;
+        }
+
+        /* Section */
+        .section {
+            padding: 6rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 3.5rem;
+            font-weight: 900;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-dim);
+        }
+
+        /* Products Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .product-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(139, 92, 246, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            z-index: 1;
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: var(--primary-color);
+            box-shadow: 0 20px 60px rgba(255, 51, 102, 0.4);
+        }
+
+        .product-image {
+            height: 250px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .product-image::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .product-card:hover .product-image::before {
+            left: 100%;
+        }
+
+        .product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: none;
+            transition: transform 0.4s ease;
+        }
+
+        .product-card:hover .product-image img {
+            transform: scale(1.1);
+        }
+
+        .product-image i {
+            font-size: 5rem;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .product-badge {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: rgba(255, 51, 102, 0.9);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            z-index: 2;
+        }
+
+        .product-info {
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+
+        .product-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            color: var(--text-light);
+        }
+
+        .product-description {
+            color: var(--text-dim);
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .product-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 1.5rem;
+        }
+
+        .product-price {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            border: none;
+            padding: 0.8rem 1.8rem;
+            border-radius: 50px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .buy-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(255, 51, 102, 0.5);
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            padding: 2.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-color);
+            box-shadow: 0 15px 50px rgba(6, 182, 212, 0.3);
+        }
+
+        .feature-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, var(--accent-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .feature-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--text-light);
+        }
+
+        .feature-description {
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* Join Section */
+        .join-section {
+            background: linear-gradient(135deg, rgba(255, 51, 102, 0.1), rgba(139, 92, 246, 0.1));
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 30px;
+            padding: 4rem 2rem;
+            text-align: center;
+            backdrop-filter: blur(10px);
+        }
+
+        .join-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+            color: #7289da;
+        }
+
+        .discord-btn {
+            background: #7289da;
+            color: white;
+            padding: 1.2rem 3rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.8rem;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            margin-top: 2rem;
+        }
+
+        .discord-btn:hover {
+            background: #5b6eae;
+            transform: translateY(-5px);
+            box-shadow: 0 15px 50px rgba(114, 137, 218, 0.5);
+        }
+
+        /* Footer */
+        .footer {
+            background: rgba(10, 10, 15, 0.8);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 3rem 2rem;
+            text-align: center;
+            margin-top: 6rem;
+        }
+
+        .footer-content {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-text {
+            color: var(--text-dim);
+            margin: 0.5rem 0;
+        }
+
+        .footer-dev {
+            margin-top: 1rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+
+        .float-animation {
+            animation: float 4s ease-in-out infinite;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+
+            .hero-title {
+                font-size: 3rem;
+            }
+
+            .section-title {
+                font-size: 2.5rem;
+            }
+
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Smooth Scroll */
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-city"></i>
+                WAR CITY
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">الرئيسية</a></li>
+                <li><a href="#store">المتجر</a></li>
+                <li><a href="#features">المميزات</a></li>
+                <li><a href="#join">انضم الآن</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <div class="hero-subtitle float-animation">🎮 FiveM Server</div>
+            <h1 class="hero-title">WAR CITY</h1>
+            <p class="hero-description">
+                أقوى وأفضل سيرفر FiveM عراقي - تجربة لعب واقعية مع مجتمع نشط ونظام احترافي
+            </p>
+            <div class="hero-buttons">
+                <a href="#join" class="btn btn-primary">
+                    <i class="fas fa-play-circle"></i>
+                    <span>ابدأ اللعب</span>
+                </a>
+                <a href="#store" class="btn btn-secondary">
+                    <i class="fas fa-store"></i>
+                    <span>تصفح المتجر</span>
+                </a>
+            </div>
+
+            <!-- Server Stats -->
+            <div class="stats-bar">
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-number">64</div>
+                    <div class="stat-label">لاعب متصل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <div class="stat-number">99%</div>
+                    <div class="stat-label">وقت التشغيل</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-number">5.0</div>
+                    <div class="stat-label">التقييم</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Store Section -->
+    <section id="store" class="section">
+        <div class="section-header">
+            <h2 class="section-title">متجر المدينة</h2>
+            <p class="section-subtitle">اشتري أفضل المنتجات والخدمات لتطوير تجربتك داخل المدينة</p>
+        </div>
+
+        <div class="products-grid">
+            <!-- Product 1 -->
+            <div class="product-card" data-image="coffe" data-channel-id="1234567890">
+                <div class="product-image">
+                    <span class="product-badge">🔥 الأكثر مبيعاً</span>
+                    <img class="product-img" alt="مقهى المدينة">
+                    <i class="fas fa-car"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">مقهى المدينة</h3>
+                    <p class="product-description">موقع مميز في وسط المدينة و انواع العصائر والمشروبات الغازية والمشوربات الساخنة</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-image="burgershot" data-channel-id="1234567891">
+                <div class="product-image">
+                    <span class="product-badge">⭐ مميز</span>
+                    <img class="product-img" alt="burgershot">
+                    <i class="fas fa-home"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name"> مطعم البركر</h3>
+                    <p class="product-description"> مطعم مميز للوجبات السريعة يوجد اكثر من نوع طعام وبنظام سلسل ومميز</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-image="mechanic" data-channel-id="1234567892">
+                <div class="product-image">
+                    <img class="product-img" alt="ورشة تصليح السيارات">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">ورشة تصليح السيارات</h3>
+                    <p class="product-description">حاليا الوحيدة في المدينة بنظام عمل سلسل و جديد </p>
+                    <div class="product-footer">
+                        <div class="product-price">$25.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-image="wepoan" data-channel-id="1234567893">
+                <div class="product-image">
+                    <span class="product-badge">💎 عرض خاص</span>
+                    <img class="product-img" alt="محل السلاح">
+                    <i class="fas fa-money-bill-wave"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">متجر السلاح</h3>
+                    <p class="product-description">محل السلاح الوحيد في المدينة حاليا وفيه جميع انواع الاسلحة وجميع انواع الرصاص والدروع والاسلحة البيضاء بسعر مميز</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-image="cardelear" data-channel-id="1234567894">
+                <div class="product-image">
+                    <img class="product-img" alt="معرض السيارات">
+                    <i class="fas fa-motorcycle"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">معرض السيارات</h3>
+                    <p class="product-description">معرض الوحيد في المدينة فيه انواع السيارات الرياضية والسيارات الفاخرة وباسعار مناسبة </p>
+                    <div class="product-footer">
+                        <div class="product-price">$25.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-image="gas1" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">محطة الوقود</span>
+                    <img class="product-img" alt="محطة الوقود">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">محطة الوقود</h3>
+                    <p class="product-description">محطة الوقود توفر اكثر من نوع من البنزين العادي والمحسن  والموقع  في المدينة الاولى</p>
+                    <div class="product-footer">
+                        <div class="product-price">$25.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-card" data-image="gas2" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">محطة الوقود</span>
+                    <img class="product-img" alt="محطة الوقود">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">محطة الوقود</h3>
+                    <p class="product-description">محطة الوقود توفر اكثر من نوع من البنزين العادي والمحسن  والموقع  في المدينة الثانية</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>    
+
+            <div class="product-card" data-image="gas3" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">محطة الوقود</span>
+                    <img class="product-img" alt="محطة الوقود">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">محطة الوقود</h3>
+                    <p class="product-description">محطة الوقود توفر اكثر من نوع من البنزين العادي والمحسن  والموقع  في المدينة الثالثة</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>    
+
+            <div class="product-card" data-image="gclass" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">سيارة فاخرة</span>
+                    <img class="product-img" alt="سيارة فاخرة">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">G CLASS</h3>
+                    <p class="product-description">سيارة مميزة من نوع G CLASS من تصميم شركة منصوري</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>      
+
+            <div class="product-card" data-image="RollsRoyce" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">سيارة فاخرة</span>
+                    <img class="product-img" alt="سيارة فاخرة">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Rolls Royce</h3>
+                    <p class="product-description">سيارة مميزة من نوع Rolls Royce من تصميم شركة منصوري</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>  
+
+            <div class="product-card" data-image="Porsche" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">سيارة فاخرة</span>
+                    <img class="product-img" alt="سيارة فاخرة">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Porsche</h3>
+                    <p class="product-description">سيارة مميزة من نوع Porsche من تصميم شركة منصوري</p>
+                    <div class="product-footer">
+                        <div class="product-price">$20.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>        
+                    
+            <div class="product-card" data-image="RollsRoyce2" data-channel-id="1234567895">
+                <div class="product-image">
+                    <span class="product-badge">سيارة فاخرة</span>
+                    <img class="product-img" alt="سيارة فاخرة">
+                    <i class="fas fa-crown"></i>
+                </div>
+                <div class="product-info">
+                    <h3 class="product-name">Rolls Royce</h3>
+                    <p class="product-description">سيارة مميزة من نوع Rolls Royce سيارة كشف </p>
+                    <div class="product-footer">
+                        <div class="product-price">$15.00</div>
+                        <button class="buy-btn">
+                            <i class="fas fa-shopping-cart"></i>
+                            اشتري الآن
+                        </button>
+                    </div>
+                </div>
+            </div>                                                      
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section id="features" class="section">
+        <div class="section-header">
+            <h2 class="section-title">لماذا WAR CITY؟</h2>
+            <p class="section-subtitle">مميزات تجعلنا الخيار الأول للاعبين</p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt"></i>
+                </div>
+                <h3 class="feature-title">أمان عالي</h3>
+                <p class="feature-description">نظام حماية متطور ضد الغش والهاك لضمان تجربة لعب عادلة للجميع</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-headset"></i>
+                </div>
+                <h3 class="feature-title">دعم 24/7</h3>
+                <p class="feature-description">فريق دعم محترف متاح على مدار الساعة لمساعدتك في أي مشكلة</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-rocket"></i>
+                </div>
+                <h3 class="feature-title">أداء عالي</h3>
+                <p class="feature-description">سيرفرات قوية توفر تجربة لعب سلسة بدون تقطيع أو تأخير</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-users-cog"></i>
+                </div>
+                <h3 class="feature-title">مجتمع نشط</h3>
+                <p class="feature-description">آلاف اللاعبين النشطين وفعاليات يومية ومسابقات مثيرة</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-sync-alt"></i>
+                </div>
+                <h3 class="feature-title">تحديثات دورية</h3>
+                <p class="feature-description">محتوى جديد وتحسينات مستمرة لتطوير تجربة اللعب</p>
+            </div>
+
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-medal"></i>
+                </div>
+                <h3 class="feature-title">نظام مكافآت</h3>
+                <p class="feature-description">جوائز وهدايا للاعبين المميزين والنشطين في المدينة</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Join Section -->
+    <section id="join" class="section">
+        <div class="join-section">
+            <div class="join-icon">
+                <i class="fab fa-discord"></i>
+            </div>
+            <h2 class="section-title">انضم إلى مجتمعنا</h2>
+            <p class="section-subtitle">كن جزءاً من أفضل مجتمع FiveM عراقي</p>
+            
+            <div style="margin: 2rem 0; padding: 2rem; background: rgba(255, 255, 255, 0.03); border-radius: 20px; border: 1px solid rgba(255, 255, 255, 0.1);">
+                <h3 style="color: var(--accent-color); margin-bottom: 1rem; font-size: 1.3rem;">معلومات الاتصال</h3>
+                <p style="margin: 0.5rem 0; font-size: 1.1rem;"><strong>الدخول عبر F8:</strong> <span style="color: var(--primary-color); font-weight: 700;">connect ja673k</span></p>
+                <p style="margin: 0.5rem 0;"><strong>السعة:</strong> 64 لاعب</p>
+                <p style="margin: 0.5rem 0;"><strong>المنطقة:</strong> السعودية</p>
+            </div>
+
+            <a href="https://discord.gg/J4R9fpsQ79" target="_blank" class="discord-btn">
+                <i class="fab fa-discord"></i>
+                انضم للديسكورد الآن
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <p class="footer-text">&copy; 2025 WAR CITY - جميع الحقوق محفوظة</p>
+            <p class="footer-text">أفضل تجربة FiveM عراقية</p>
+            <p class="footer-dev">💻 DEV ABU DHAIBA</p>
+        </div>
+    </footer>
+
+    <script>
+        // Load product images
+        function loadProductImages() {
+            const imageExtensions = ['jpg', 'jpeg', 'png', 'gif', 'webp'];
+            const productCards = document.querySelectorAll('.product-card[data-image]');
+            
+            productCards.forEach(card => {
+                const imageName = card.getAttribute('data-image');
+                const img = card.querySelector('.product-img');
+                const icon = card.querySelector('.product-image i');
+                
+                function tryImageExtensions(name, extensions, index = 0) {
+                    if (index >= extensions.length) {
+                        return;
+                    }
+                    
+                    const extension = extensions[index];
+                    const imagePath = `imgs/${name}.${extension}`;
+                    
+                    const testImg = new Image();
+                    testImg.onload = function() {
+                        img.src = imagePath;
+                        img.style.display = 'block';
+                        if (icon) icon.style.display = 'none';
+                    };
+                    testImg.onerror = function() {
+                        tryImageExtensions(name, extensions, index + 1);
+                    };
+                    testImg.src = imagePath;
+                }
+                
+                tryImageExtensions(imageName, imageExtensions);
+            });
+        }
+
+        // Setup buy buttons
+        function setupBuyButtons() {
+            const buyButtons = document.querySelectorAll('.buy-btn');
+            const serverId = 'YOUR_SERVER_ID'; // غير هذا لـ ID السيرفر حقك
+            
+            buyButtons.forEach(button => {
+                button.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    const card = this.closest('.product-card');
+                    const channelId = card.getAttribute('data-channel-id');
+                    
+                    if (channelId && serverId !== 'YOUR_SERVER_ID') {
+                        window.open(`https://discord.com/channels/${serverId}/${channelId}`, '_blank');
+                    } else {
+                        window.open('https://discord.gg/J4R9fpsQ79', '_blank');
+                    }
+                });
+            });
+        }
+
+        // Smooth scroll
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // Scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.product-card, .feature-card, .stat-card');
+            
+            elements.forEach(element => {
+                const rect = element.getBoundingClientRect();
+                const isVisible = rect.top < window.innerHeight - 100;
+                
+                if (isVisible) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        }
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(10, 10, 15, 0.95)';
+            } else {
+                navbar.style.background = 'rgba(10, 10, 15, 0.8)';
+            }
+            animateOnScroll();
+        });
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadProductImages();
+            setupBuyButtons();
+            animateOnScroll();
+
+            // Initial animation setup
+            const elements = document.querySelectorAll('.product-card, .feature-card, .stat-card');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'all 0.6s ease';
+            });
+        });
+
+        // Mobile menu (optional enhancement)
+        if (window.innerWidth <= 768) {
+            const navContainer = document.querySelector('.nav-container');
+            const menuBtn = document.createElement('button');
+            menuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            menuBtn.style.cssText = 'background: none; border: none; color: var(--primary-color); font-size: 1.5rem; cursor: pointer;';
+            menuBtn.onclick = function() {
+                const menu = document.querySelector('.nav-menu');
+                if (menu.style.display === 'flex') {
+                    menu.style.display = 'none';
+                } else {
+                    menu.style.display = 'flex';
+                    menu.style.position = 'absolute';
+                    menu.style.top = '100%';
+                    menu.style.left = '0';
+                    menu.style.width = '100%';
+                    menu.style.flexDirection = 'column';
+                    menu.style.background = 'rgba(10, 10, 15, 0.98)';
+                    menu.style.padding = '2rem';
+                    menu.style.gap = '1rem';
+                }
+            };
+            navContainer.appendChild(menuBtn);
+        }
+    </script>
+</body>
+</html>
